@@ -59,67 +59,74 @@ export type Book = {
   authors: Array<string>;
   genres: Array<string>;
   chapters: Array<Chapter>;
-  motes: Array<Mote>;
+  knots: Array<Knot>;
 };
 
 export type Chapter = {
   id: string;
   title: string;
+  summary: string;
 };
 
-export type MoteType = "character" | "theme" | "place" | "event" | "symbol";
+export type KnotType = "character" | "theme" | "place" | "event" | "symbol";
 
 export type ThreadType =
   (typeof THREAD_RELATIONS)[number]["relations"][number]["type"];
 
-export type MoteSnapshot = {
+export type TimelineMap<Data> = Record<string, Data>;
+
+export type KnotSnapshot = {
   weight: number;
   mentions: number;
   summary: string;
-}
-
-export type Mote = {
-  id: string;
-  bookId: string;
-  chapters: Array<string>;
-  peakChapter: string;
-  label: string;
-  type: MoteType;
-  timeline: Record<string, MoteSnapshot>
 };
-
 export type ThreadSnapshot = {
   type: ThreadType;
   weight: number;
   summary: string;
 };
+
+export type Knot = {
+  id: string;
+  bookId: string;
+  chapters: Array<string>;
+  peakChapter: string;
+  label: string;
+  type: KnotType;
+  timeline: TimelineMap<KnotSnapshot>;
+};
+
 export type Thread = {
   id: string;
-  formMoteId: string;
-  toMoteId: string;
-  timeline: Record<string, ThreadSnapshot>;
+  fromKnotId: string;
+  toKnotId: string;
+  timeline: TimelineMap<ThreadSnapshot>;
 };
 
-export type MotesMap = Record<string, Mote>;
-export type ChaptersMap = Record<string, Chapter>;
-
-export type Current = {
-  chapterId: string;
-  bookId: string;
-
-  activeMoteId: string;
-
-  motes: MotesMap;
-  chapters: ChaptersMap;
-};
+export type KnotsMap = Record<string, Knot>;
+export type ThreadMap = Record<string, Thread>;
 
 export type Store = {
-  book: Omit<Book, "chapters" | "motes">;
+  book: Omit<Book, "chapters" | "knots">;
   chapters: Array<Chapter>;
-  motes: MotesMap;
+  knots: KnotsMap;
+  threads: ThreadMap;
   selection: {
-    activeMoteId: string | null;
-    activeThread: { a: string; b: string } | null;
+    activeKnotId: string | null;
+    activeThread: { from: string; to: string } | null;
     activeChapterId: string;
   };
 };
+
+export const KNOT_COLORS: Record<KnotType, string> = {
+  character: "#F3C1B4",
+  theme: "#D4C4E7",
+  place: "#C1D7C4",
+  event: "#EAD1A8",
+  symbol: "#B8DCE7",
+};
+
+export const SCENE_BG = "#302d2d";
+// export const SCENE_BG = "#6a5b5b";
+// export const SCENE_BG = "#bcafa6";
+export const THREAD_COLOR = "#E2DFD2";
