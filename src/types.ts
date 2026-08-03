@@ -51,7 +51,6 @@ export const THREAD_RELATIONS = [
   },
 ] as const;
 
-//можно использовать в качестве json книги
 export type Book = {
   id: string;
   title: string;
@@ -60,6 +59,7 @@ export type Book = {
   genres: Array<string>;
   chapters: Array<Chapter>;
   knots: Array<Knot>;
+  threads: Array<Thread>;
 };
 
 export type Chapter = {
@@ -80,6 +80,7 @@ export type KnotSnapshot = {
   mentions: number;
   summary: string;
 };
+
 export type ThreadSnapshot = {
   type: ThreadType;
   weight: number;
@@ -107,13 +108,13 @@ export type KnotsMap = Record<string, Knot>;
 export type ThreadMap = Record<string, Thread>;
 
 export type Store = {
-  book: Omit<Book, "chapters" | "knots">;
+  book: Omit<Book, "chapters" | "knots" | "threads">;
   chapters: Array<Chapter>;
   knots: KnotsMap;
   threads: ThreadMap;
   selection: {
     activeKnotId: string | null;
-    activeThread: { from: string; to: string } | null;
+    activeThreads: Array<string>;
     activeChapterId: string;
   };
 };
@@ -126,7 +127,10 @@ export const KNOT_COLORS: Record<KnotType, string> = {
   symbol: "#B8DCE7",
 };
 
-export const SCENE_BG = "#302d2d";
+// export const SCENE_BG = "#302d2d";
 // export const SCENE_BG = "#6a5b5b";
+// export const SCENE_BG = "#242129";
 // export const SCENE_BG = "#bcafa6";
-export const THREAD_COLOR = "#E2DFD2";
+export const SCENE_BG = "#1C2229";
+export const THREAD_COLOR = "#62615c";
+export const THREAD_ACTIVE_COLOR = "#E2DFD2";

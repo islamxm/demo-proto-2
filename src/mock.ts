@@ -9,176 +9,699 @@ export const mockStore: Store = {
     authors: ["Лев Толстой"],
     genres: ["Роман-эпопея"],
   },
-  
+
   chapters: [
-    { id: "ch_1", title: "Салон Шерер", summary: "Единая точка сборки всей структуры романа." },
+    {
+      id: "ch_1",
+      title: "Салон Шерер",
+      summary: "Единая точка сборки всей структуры романа.",
+    },
   ],
 
   knots: {
     // === ПЕРСОНАЖИ ===
     pierre: {
-      id: "pierre", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Пьер Безухов", type: "character",
-      timeline: { ch_1: { weight: 1.5, mentions: 80, summary: "Главный возмутитель спокойствия в салоне." } }
+      id: "pierre",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Пьер Безухов",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 1.5,
+          mentions: 80,
+          summary: "Главный возмутитель спокойствия в салоне.",
+        },
+      },
     },
     andrei: {
-      id: "andrei", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Андрей Болконский", type: "character",
-      timeline: { ch_1: { weight: 1.4, mentions: 70, summary: "Разочарован в свете, готовится к войне." } }
+      id: "andrei",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Андрей Болконский",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 1.4,
+          mentions: 70,
+          summary: "Разочарован в свете, готовится к войне.",
+        },
+      },
     },
     natasha: {
-      id: "natasha", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Наташа Ростова", type: "character",
-      timeline: { ch_1: { weight: 1.3, mentions: 40, summary: "Заочно присутствует как образ новой жизни." } }
+      id: "natasha",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Наташа Ростова",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 1.3,
+          mentions: 40,
+          summary: "Заочно присутствует как образ новой жизни.",
+        },
+      },
     },
     nikolai: {
-      id: "nikolai", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Николай Ростов", type: "character",
-      timeline: { ch_1: { weight: 0.9, mentions: 30, summary: "Молодой юнкер, готовый к подвигам." } }
+      id: "nikolai",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Николай Ростов",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 0.9,
+          mentions: 30,
+          summary: "Молодой юнкер, готовый к подвигам.",
+        },
+      },
     },
     sonya: {
-      id: "sonya", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Соня", type: "character",
-      timeline: { ch_1: { weight: 0.7, mentions: 22, summary: "Жертвенная душа в семействе Ростовых." } }
+      id: "sonya",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Соня",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 0.7,
+          mentions: 22,
+          summary: "Жертвенная душа в семействе Ростовых.",
+        },
+      },
     },
     helene: {
-      id: "helene", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Элен Курагина", type: "character",
-      timeline: { ch_1: { weight: 1.2, mentions: 45, summary: "Блистает и олицетворяет холодную красоту салона." } }
+      id: "helene",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Элен Курагина",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 1.2,
+          mentions: 45,
+          summary: "Блистает и олицетворяет холодную красоту салона.",
+        },
+      },
     },
     anatole: {
-      id: "anatole", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Анатоль Курагин", type: "character",
-      timeline: { ch_1: { weight: 1.1, mentions: 35, summary: "Ищет развлечений и богатую невесту." } }
+      id: "anatole",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Анатоль Курагин",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 1.1,
+          mentions: 35,
+          summary: "Ищет развлечений и богатую невесту.",
+        },
+      },
     },
     dolohov: {
-      id: "dolohov", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Федор Долохов", type: "character",
-      timeline: { ch_1: { weight: 1.0, mentions: 25, summary: "Кутит с Курагиным, готовит безумные пари." } }
+      id: "dolohov",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Федор Долохов",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 1.0,
+          mentions: 25,
+          summary: "Кутит с Курагиным, готовит безумные пари.",
+        },
+      },
     },
     old_bolkonsky: {
-      id: "old_bolkonsky", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Николай Болконский (Отец)", type: "character",
-      timeline: { ch_1: { weight: 1.0, mentions: 20, summary: "Уединенно деспотично правит в Лысых Горах." } }
+      id: "old_bolkonsky",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Николай Болконский (Отец)",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 1.0,
+          mentions: 20,
+          summary: "Уединенно деспотично правит в Лысых Горах.",
+        },
+      },
     },
     marya: {
-      id: "marya", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Княжна Марья", type: "character",
-      timeline: { ch_1: { weight: 1.1, mentions: 28, summary: "Живет внутренней духовной жизнью." } }
+      id: "marya",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Княжна Марья",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 1.1,
+          mentions: 28,
+          summary: "Живет внутренней духовной жизнью.",
+        },
+      },
     },
     kutuzov: {
-      id: "kutuzov", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Михаил Кутузов", type: "character",
-      timeline: { ch_1: { weight: 1.2, mentions: 30, summary: "Упоминается в контексте предстоящей военной кампании." } }
+      id: "kutuzov",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Михаил Кутузов",
+      type: "character",
+      timeline: {
+        ch_1: {
+          weight: 1.2,
+          mentions: 30,
+          summary: "Упоминается в контексте предстоящей военной кампании.",
+        },
+      },
     },
 
     // === ГЕОГРАФИЯ (Places) ===
     st_petersburg: {
-      id: "st_petersburg", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Петербург", type: "place",
-      timeline: { ch_1: { weight: 1.5, mentions: 50, summary: "Пространство интриг и искусственности." } }
+      id: "st_petersburg",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Петербург",
+      type: "place",
+      timeline: {
+        ch_1: {
+          weight: 1.5,
+          mentions: 50,
+          summary: "Пространство интриг и искусственности.",
+        },
+      },
     },
     moscow: {
-      id: "moscow", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Москва", type: "place",
-      timeline: { ch_1: { weight: 1.1, mentions: 25, summary: "Противовес Питеру, патриархальный уют." } }
+      id: "moscow",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Москва",
+      type: "place",
+      timeline: {
+        ch_1: {
+          weight: 1.1,
+          mentions: 25,
+          summary: "Противовес Питеру, патриархальный уют.",
+        },
+      },
     },
     bald_hills: {
-      id: "bald_hills", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Лысые Горы", type: "place",
-      timeline: { ch_1: { weight: 1.0, mentions: 18, summary: "Обитель старого князя и строгих порядков." } }
+      id: "bald_hills",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Лысые Горы",
+      type: "place",
+      timeline: {
+        ch_1: {
+          weight: 1.0,
+          mentions: 18,
+          summary: "Обитель старого князя и строгих порядков.",
+        },
+      },
     },
     borodino_field: {
-      id: "borodino_field", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Бородинское поле", type: "place",
-      timeline: { ch_1: { weight: 0.8, mentions: 10, summary: "Будущее поле экзистенциального кризиса." } }
+      id: "borodino_field",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Бородинское поле",
+      type: "place",
+      timeline: {
+        ch_1: {
+          weight: 0.8,
+          mentions: 10,
+          summary: "Будущее поле экзистенциального кризиса.",
+        },
+      },
     },
 
     // === ТЕМЫ И КОНЦЕПТЫ (Themes) ===
     search_meaning: {
-      id: "search_meaning", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Путь духовных исканий", type: "theme",
-      timeline: { ch_1: { weight: 1.3, mentions: 30, summary: "Идеи, которые Пьер и Андрей обсуждают ночью." } }
+      id: "search_meaning",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Путь духовных исканий",
+      type: "theme",
+      timeline: {
+        ch_1: {
+          weight: 1.3,
+          mentions: 30,
+          summary: "Идеи, которые Пьер и Андрей обсуждают ночью.",
+        },
+      },
     },
     family_spirit: {
-      id: "family_spirit", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Мысль народная и семейная", type: "theme",
-      timeline: { ch_1: { weight: 1.2, mentions: 22, summary: "Ценности, противопоставленные фальши Шерер." } }
+      id: "family_spirit",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Мысль народная и семейная",
+      type: "theme",
+      timeline: {
+        ch_1: {
+          weight: 1.2,
+          mentions: 22,
+          summary: "Ценности, противопоставленные фальши Шерер.",
+        },
+      },
     },
     fate_concept: {
-      id: "fate_concept", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Фатализм истории", type: "theme",
-      timeline: { ch_1: { weight: 1.0, mentions: 15, summary: "Разговоры о неотвратимости войны с Наполеоном." } }
+      id: "fate_concept",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Фатализм истории",
+      type: "theme",
+      timeline: {
+        ch_1: {
+          weight: 1.0,
+          mentions: 15,
+          summary: "Разговоры о неотвратимости войны с Наполеоном.",
+        },
+      },
     },
 
     // === СОБЫТИЯ (Events) ===
     borodino_battle: {
-      id: "borodino_battle", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Бородинское сражение", type: "event",
-      timeline: { ch_1: { weight: 0.7, mentions: 5, summary: "Предчувствие грядущего столкновения народов." } }
+      id: "borodino_battle",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Бородинское сражение",
+      type: "event",
+      timeline: {
+        ch_1: {
+          weight: 0.7,
+          mentions: 5,
+          summary: "Предчувствие грядущего столкновения народов.",
+        },
+      },
     },
 
     // === СИМВОЛЫ (Symbols) ===
     sky_austerlitz: {
-      id: "sky_austerlitz", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Небо Аустерлица", type: "symbol",
-      timeline: { ch_1: { weight: 0.9, mentions: 8, summary: "Символ тщетных амбиций, закладываемый в спорах." } }
+      id: "sky_austerlitz",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Небо Аустерлица",
+      type: "symbol",
+      timeline: {
+        ch_1: {
+          weight: 0.9,
+          mentions: 8,
+          summary: "Символ тщетных амбиций, закладываемый в спорах.",
+        },
+      },
     },
     oak_tree: {
-      id: "oak_tree", bookId: "war_and_peace", chapters: ["ch_1"], peakChapter: "ch_1",
-      label: "Старый дуб в Отрадном", type: "symbol",
-      timeline: { ch_1: { weight: 0.8, mentions: 6, summary: "Метафора фаз жизни Андрея Болконского." } }
-    }
+      id: "oak_tree",
+      bookId: "war_and_peace",
+      chapters: ["ch_1"],
+      peakChapter: "ch_1",
+      label: "Старый дуб в Отрадном",
+      type: "symbol",
+      timeline: {
+        ch_1: {
+          weight: 0.8,
+          mentions: 6,
+          summary: "Метафора фаз жизни Андрея Болконского.",
+        },
+      },
+    },
   },
 
   threads: {
     // Центральный треугольник исканий
-    t_p_a: { id: "t_p_a", fromKnotId: "pierre", toKnotId: "andrei", timeline: { ch_1: { type: "co_occurs", weight: 1.5, summary: "Глубокий ночной спор на квартире Болконского." } } },
-    t_a_n: { id: "t_a_n", fromKnotId: "andrei", toKnotId: "natasha", timeline: { ch_1: { type: "loves", weight: 0.8, summary: "Потенциальная будущая связь судеб." } } },
-    t_p_n: { id: "t_p_n", fromKnotId: "pierre", toKnotId: "natasha", timeline: { ch_1: { type: "loves", weight: 0.7, summary: "Заочное пересечение жизненных линий." } } },
+    t_p_a: {
+      id: "t_p_a",
+      fromKnotId: "pierre",
+      toKnotId: "andrei",
+      timeline: {
+        ch_1: {
+          type: "co_occurs",
+          weight: 1.5,
+          summary: "Глубокий ночной спор на квартире Болконского.",
+        },
+      },
+    },
+    t_a_n: {
+      id: "t_a_n",
+      fromKnotId: "andrei",
+      toKnotId: "natasha",
+      timeline: {
+        ch_1: {
+          type: "loves",
+          weight: 0.8,
+          summary: "Потенциальная будущая связь судеб.",
+        },
+      },
+    },
+    t_p_n: {
+      id: "t_p_n",
+      fromKnotId: "pierre",
+      toKnotId: "natasha",
+      timeline: {
+        ch_1: {
+          type: "loves",
+          weight: 0.7,
+          summary: "Заочное пересечение жизненных линий.",
+        },
+      },
+    },
 
     // Кластер Ростовых (Москва)
-    t_n_nik: { id: "t_n_nik", fromKnotId: "natasha", toKnotId: "nikolai", timeline: { ch_1: { type: "family", weight: 1.0, summary: "Единая семейная экосистема." } } },
-    t_n_son: { id: "t_n_son", fromKnotId: "natasha", toKnotId: "sonya", timeline: { ch_1: { type: "family", weight: 0.9, summary: "Доверие и девичьи тайны." } } },
-    t_nik_son: { id: "t_nik_son", fromKnotId: "nikolai", toKnotId: "sonya", timeline: { ch_1: { type: "loves", weight: 1.1, summary: "Первые чистые привязанности." } } },
+    t_n_nik: {
+      id: "t_n_nik",
+      fromKnotId: "natasha",
+      toKnotId: "nikolai",
+      timeline: {
+        ch_1: {
+          type: "family",
+          weight: 1.0,
+          summary: "Единая семейная экосистема.",
+        },
+      },
+    },
+    t_n_son: {
+      id: "t_n_son",
+      fromKnotId: "natasha",
+      toKnotId: "sonya",
+      timeline: {
+        ch_1: {
+          type: "family",
+          weight: 0.9,
+          summary: "Доверие и девичьи тайны.",
+        },
+      },
+    },
+    t_nik_son: {
+      id: "t_nik_son",
+      fromKnotId: "nikolai",
+      toKnotId: "sonya",
+      timeline: {
+        ch_1: {
+          type: "loves",
+          weight: 1.1,
+          summary: "Первые чистые привязанности.",
+        },
+      },
+    },
 
     // Кластер Курагиных и светских интриг (Питер)
-    t_hel_anat: { id: "t_hel_anat", fromKnotId: "helene", toKnotId: "anatole", timeline: { ch_1: { type: "family", weight: 1.2, summary: "Близость внутри порочного семейства." } } },
-    t_anat_dol: { id: "t_anat_dol", fromKnotId: "anatole", toKnotId: "dolohov", timeline: { ch_1: { type: "co_occurs", weight: 1.4, summary: "Организация диких пьяных развлечений." } } },
-    t_p_hel: { id: "t_p_hel", fromKnotId: "pierre", toKnotId: "helene", timeline: { ch_1: { type: "loves", weight: 1.3, summary: "Взгляды Элен, гипнотизирующие Пьера в салоне." } } },
-    t_anat_nat: { id: "t_anat_nat", fromKnotId: "anatole", toKnotId: "natasha", timeline: { ch_1: { type: "loves", weight: 0.6, summary: "Деструктивная связь, заложенная характерами." } } },
-    t_dol_nik: { id: "t_dol_nik", fromKnotId: "dolohov", toKnotId: "nikolai", timeline: { ch_1: { type: "opposes", weight: 0.8, summary: "Назревающий конфликт противоположных психотипов." } } },
+    t_hel_anat: {
+      id: "t_hel_anat",
+      fromKnotId: "helene",
+      toKnotId: "anatole",
+      timeline: {
+        ch_1: {
+          type: "family",
+          weight: 1.2,
+          summary: "Близость внутри порочного семейства.",
+        },
+      },
+    },
+    t_anat_dol: {
+      id: "t_anat_dol",
+      fromKnotId: "anatole",
+      toKnotId: "dolohov",
+      timeline: {
+        ch_1: {
+          type: "co_occurs",
+          weight: 1.4,
+          summary: "Организация диких пьяных развлечений.",
+        },
+      },
+    },
+    t_p_hel: {
+      id: "t_p_hel",
+      fromKnotId: "pierre",
+      toKnotId: "helene",
+      timeline: {
+        ch_1: {
+          type: "loves",
+          weight: 1.3,
+          summary: "Взгляды Элен, гипнотизирующие Пьера в салоне.",
+        },
+      },
+    },
+    t_anat_nat: {
+      id: "t_anat_nat",
+      fromKnotId: "anatole",
+      toKnotId: "natasha",
+      timeline: {
+        ch_1: {
+          type: "loves",
+          weight: 0.6,
+          summary: "Деструктивная связь, заложенная характерами.",
+        },
+      },
+    },
+    t_dol_nik: {
+      id: "t_dol_nik",
+      fromKnotId: "dolohov",
+      toKnotId: "nikolai",
+      timeline: {
+        ch_1: {
+          type: "opposes",
+          weight: 0.8,
+          summary: "Назревающий конфликт противоположных психотипов.",
+        },
+      },
+    },
 
     // Кластер Болконских (Лысые Горы)
-    t_old_marya: { id: "t_old_marya", fromKnotId: "old_bolkonsky", toKnotId: "marya", timeline: { ch_1: { type: "family", weight: 1.3, summary: "Страх и преданность отцу." } } },
-    t_andr_marya: { id: "t_andr_marya", fromKnotId: "andrei", toKnotId: "marya", timeline: { ch_1: { type: "family", weight: 1.2, summary: "Интеллектуальная и духовная близость." } } },
-    t_nik_marya: { id: "t_nik_marya", fromKnotId: "nikolai", toKnotId: "marya", timeline: { ch_1: { type: "loves", weight: 0.5, summary: "Далекое грядущее сближение." } } },
+    t_old_marya: {
+      id: "t_old_marya",
+      fromKnotId: "old_bolkonsky",
+      toKnotId: "marya",
+      timeline: {
+        ch_1: {
+          type: "family",
+          weight: 1.3,
+          summary: "Страх и преданность отцу.",
+        },
+      },
+    },
+    t_andr_marya: {
+      id: "t_andr_marya",
+      fromKnotId: "andrei",
+      toKnotId: "marya",
+      timeline: {
+        ch_1: {
+          type: "family",
+          weight: 1.2,
+          summary: "Интеллектуальная и духовная близость.",
+        },
+      },
+    },
+    t_nik_marya: {
+      id: "t_nik_marya",
+      fromKnotId: "nikolai",
+      toKnotId: "marya",
+      timeline: {
+        ch_1: {
+          type: "loves",
+          weight: 0.5,
+          summary: "Далекое грядущее сближение.",
+        },
+      },
+    },
 
     // Военно-стратегическая ось
-    t_andr_kut: { id: "t_andr_kut", fromKnotId: "andrei", toKnotId: "kutuzov", timeline: { ch_1: { type: "mentor", weight: 1.1, summary: "Андрей готовится стать адъютантом Кутузова." } } },
-    t_kut_bat: { id: "t_kut_bat", fromKnotId: "kutuzov", toKnotId: "borodino_battle", timeline: { ch_1: { type: "causes", weight: 0.9, summary: "Исторический вектор главнокомандующего." } } },
-    t_p_bat: { id: "t_p_bat", fromKnotId: "pierre", toKnotId: "borodino_battle", timeline: { ch_1: { type: "participates", weight: 0.7, summary: "Неизбежное столкновение пацифиста с войной." } } },
-    t_andr_bat: { id: "t_andr_bat", fromKnotId: "andrei", toKnotId: "borodino_battle", timeline: { ch_1: { type: "participates", weight: 0.8, summary: "Путь к финалу жизни через поля сражений." } } },
+    t_andr_kut: {
+      id: "t_andr_kut",
+      fromKnotId: "andrei",
+      toKnotId: "kutuzov",
+      timeline: {
+        ch_1: {
+          type: "mentor",
+          weight: 1.1,
+          summary: "Андрей готовится стать адъютантом Кутузова.",
+        },
+      },
+    },
+    t_kut_bat: {
+      id: "t_kut_bat",
+      fromKnotId: "kutuzov",
+      toKnotId: "borodino_battle",
+      timeline: {
+        ch_1: {
+          type: "causes",
+          weight: 0.9,
+          summary: "Исторический вектор главнокомандующего.",
+        },
+      },
+    },
+    t_p_bat: {
+      id: "t_p_bat",
+      fromKnotId: "pierre",
+      toKnotId: "borodino_battle",
+      timeline: {
+        ch_1: {
+          type: "participates",
+          weight: 0.7,
+          summary: "Неизбежное столкновение пацифиста с войной.",
+        },
+      },
+    },
+    t_andr_bat: {
+      id: "t_andr_bat",
+      fromKnotId: "andrei",
+      toKnotId: "borodino_battle",
+      timeline: {
+        ch_1: {
+          type: "participates",
+          weight: 0.8,
+          summary: "Путь к финалу жизни через поля сражений.",
+        },
+      },
+    },
 
     // Философские привязки узлов
-    t_p_meaning: { id: "t_p_meaning", fromKnotId: "pierre", toKnotId: "search_meaning", timeline: { ch_1: { type: "seeks", weight: 1.4, summary: "Наивные попытки найти правду в светских разговорах." } } },
-    t_a_meaning: { id: "t_a_meaning", fromKnotId: "andrei", toKnotId: "search_meaning", timeline: { ch_1: { type: "seeks", weight: 1.3, summary: "Поиск славы ради заполнения внутренней пустоты." } } },
-    t_nat_family: { id: "t_nat_family", fromKnotId: "natasha", toKnotId: "family_spirit", timeline: { ch_1: { type: "embodies", weight: 1.2, summary: "Искренность, ломающая условности." } } },
-    t_bat_fate: { id: "t_bat_fate", fromKnotId: "borodino_battle", toKnotId: "fate_concept", timeline: { ch_1: { type: "manifests", weight: 1.0, summary: "Теория Толстого о роке в истории." } } },
-    
+    t_p_meaning: {
+      id: "t_p_meaning",
+      fromKnotId: "pierre",
+      toKnotId: "search_meaning",
+      timeline: {
+        ch_1: {
+          type: "seeks",
+          weight: 1.4,
+          summary: "Наивные попытки найти правду в светских разговорах.",
+        },
+      },
+    },
+    t_a_meaning: {
+      id: "t_a_meaning",
+      fromKnotId: "andrei",
+      toKnotId: "search_meaning",
+      timeline: {
+        ch_1: {
+          type: "seeks",
+          weight: 1.3,
+          summary: "Поиск славы ради заполнения внутренней пустоты.",
+        },
+      },
+    },
+    t_nat_family: {
+      id: "t_nat_family",
+      fromKnotId: "natasha",
+      toKnotId: "family_spirit",
+      timeline: {
+        ch_1: {
+          type: "embodies",
+          weight: 1.2,
+          summary: "Искренность, ломающая условности.",
+        },
+      },
+    },
+    t_bat_fate: {
+      id: "t_bat_fate",
+      fromKnotId: "borodino_battle",
+      toKnotId: "fate_concept",
+      timeline: {
+        ch_1: {
+          type: "manifests",
+          weight: 1.0,
+          summary: "Теория Толстого о роке в истории.",
+        },
+      },
+    },
+
     // Географическая фиксация
-    t_p_moscow: { id: "t_p_moscow", fromKnotId: "pierre", toKnotId: "moscow", timeline: { ch_1: { type: "present_at", weight: 1.0, summary: "Московские корни Пьера (наследство графа)." } } },
-    t_a_hills: { id: "t_a_hills", fromKnotId: "andrei", toKnotId: "bald_hills", timeline: { ch_1: { type: "origin", weight: 1.2, summary: "Связь со строгим родовым гнездом." } } },
-    t_hel_spb: { id: "t_hel_spb", fromKnotId: "helene", toKnotId: "st_petersburg", timeline: { ch_1: { type: "present_at", weight: 1.5, summary: "Королева петербургского бомонда." } } },
+    t_p_moscow: {
+      id: "t_p_moscow",
+      fromKnotId: "pierre",
+      toKnotId: "moscow",
+      timeline: {
+        ch_1: {
+          type: "present_at",
+          weight: 1.0,
+          summary: "Московские корни Пьера (наследство графа).",
+        },
+      },
+    },
+    t_a_hills: {
+      id: "t_a_hills",
+      fromKnotId: "andrei",
+      toKnotId: "bald_hills",
+      timeline: {
+        ch_1: {
+          type: "origin",
+          weight: 1.2,
+          summary: "Связь со строгим родовым гнездом.",
+        },
+      },
+    },
+    t_hel_spb: {
+      id: "t_hel_spb",
+      fromKnotId: "helene",
+      toKnotId: "st_petersburg",
+      timeline: {
+        ch_1: {
+          type: "present_at",
+          weight: 1.5,
+          summary: "Королева петербургского бомонда.",
+        },
+      },
+    },
 
     // Привязки к ключевым символам
-    t_andr_sky: { id: "t_andr_sky", fromKnotId: "andrei", toKnotId: "sky_austerlitz", timeline: { ch_1: { type: "seeks", weight: 1.1, summary: "Мечты о Наполеоновской славе (предтеча неба)." } } },
-    t_andr_oak: { id: "t_andr_oak", fromKnotId: "andrei", toKnotId: "oak_tree", timeline: { ch_1: { type: "affected_by", weight: 1.0, summary: "Текущее замкнутое душевное состояние Андрея." } } },
+    t_andr_sky: {
+      id: "t_andr_sky",
+      fromKnotId: "andrei",
+      toKnotId: "sky_austerlitz",
+      timeline: {
+        ch_1: {
+          type: "seeks",
+          weight: 1.1,
+          summary: "Мечты о Наполеоновской славе (предтеча неба).",
+        },
+      },
+    },
+    t_andr_oak: {
+      id: "t_andr_oak",
+      fromKnotId: "andrei",
+      toKnotId: "oak_tree",
+      timeline: {
+        ch_1: {
+          type: "affected_by",
+          weight: 1.0,
+          summary: "Текущее замкнутое душевное состояние Андрея.",
+        },
+      },
+    },
+    test: {
+      id: "test",
+      fromKnotId: "borodino_field",
+      toKnotId: "borodino_battle",
+      timeline: {
+        ch_1: {
+          type: "origin",
+          weight: 1.0,
+          summary: "lorem lorem.",
+        },
+      },
+    },
   },
 
   selection: {
     activeKnotId: null,
-    activeThread: null,
+    activeThreads: [],
     activeChapterId: "ch_1",
   },
 };

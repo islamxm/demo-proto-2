@@ -1,22 +1,37 @@
-import { useMemo, useRef, useState, type FC } from "react";
-import { mockStore } from "./mock";
+import { useEffect, useMemo, useRef, useState, type FC } from "react";
 import * as THREE from "three";
-import { KNOT_COLORS } from "./types";
+import { KNOT_COLORS, SCENE_BG } from "../../types";
 import { useFrame } from "@react-three/fiber";
 import { Billboard, Text } from "@react-three/drei";
+import knotVertShader from "./shaders/knot.vert?raw";
+import knotFragShader from "./shaders/knot.frag?raw";
+import { useStore } from "../../store";
 
 const BASE_RADIUS = 2;
+
+const getSeedFromId = (str: string) => {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return Math.abs(hash % 1000) / 100.0;
+};
 
 export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
   knotId,
   activeChapterId,
 }) => {
-  const knot = mockStore.knots[knotId];
+  const knot = useStore((s) => s.knots[knotId]);
+  const threads = useStore((s) => s.threads);
+  const setActiveThreads = useStore((s) => s.setActiveThreads);
+
   const knotRef = useRef<THREE.Mesh>(null!);
   const glowRef = useRef<THREE.Mesh>(null!);
   const shaderRef = useRef<THREE.ShaderMaterial>(null!);
   const pointsRef = useRef<THREE.Points>(null!);
   const matRef = useRef<THREE.ShaderMaterial>(null!);
+  const knotMatRef = useRef<THREE.ShaderMaterial>(null!);
+
   const isHovered = useRef(false);
   const mouseLocal = useRef(new THREE.Vector3());
   const [hovered, setHovered] = useState(false);
@@ -25,20 +40,37 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
   const radius = BASE_RADIUS * snapshot.weight;
   const color = KNOT_COLORS[knot.type];
 
-  const threeColor = useMemo(() => new THREE.Color(color), [color]);
+  const knotColorVector = useMemo(() => new THREE.Color(color), [color]);
+
+  const knotSeed = useMemo(() => getSeedFromId(knotId), [knotId]);
 
   const connectionsCount = useMemo(() => {
-    return Object.values(mockStore.threads).filter(
+    return Object.values(threads).filter(
       (thread) => thread.fromKnotId === knotId || thread.toKnotId === knotId,
     ).length;
   }, [knotId]);
 
+  const knotShader = useMemo(
+    () => ({
+      uniforms: {
+        uColor: { value: knotColorVector },
+        uTime: { value: 0 },
+        uWeight: { value: snapshot.weight },
+        uSeed: { value: knotSeed },
+        uFogColor: { value: new THREE.Color(SCENE_BG) },
+      },
+      vertexShader: knotVertShader,
+      fragmentShader: knotFragShader,
+    }),
+    [knotColorVector, snapshot.weight, knotSeed],
+  );
+
   const glowShader = useMemo(
     () => ({
       uniforms: {
-        glowColor: { value: threeColor },
-        c: { value: 0.08 },
-        p: { value: 4 },
+        uColor: { value: knotColorVector },
+        uBias: { value: 0.08 },
+        uPower: { value: 8 },
       },
       vertexShader: `
       varying vec3 vNormal;
@@ -51,24 +83,24 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
       }
     `,
       fragmentShader: `
-      uniform vec3 glowColor;
-      uniform float c;
-      uniform float p;
+      uniform vec3 uColor;
+      uniform float uBias;
+      uniform float uPower;
       varying vec3 vNormal;
       varying vec3 vViewPosition;
       void main() {
         vec3 normal = normalize(vNormal);
         vec3 viewDir = normalize(vViewPosition);
         
-        float intensity = pow(c - dot(normal, viewDir), p);
+        float intensity = pow(uBias - dot(normal, viewDir), uPower);
   
         intensity = clamp(intensity, 0.0, 1.0);
         
-        gl_FragColor = vec4(glowColor, intensity);
+        gl_FragColor = vec4(uColor, intensity);
       }
     `,
     }),
-    [threeColor],
+    [knotColorVector],
   );
 
   const particleCount = connectionsCount * 20;
@@ -81,6 +113,7 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
     }),
     [radius],
   );
+
   const particleSizes = useMemo(() => {
     const sizes = new Float32Array(particleCount);
     for (let i = 0; i < particleCount; i++) {
@@ -88,6 +121,7 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
     }
     return sizes;
   }, [particleCount, snapshot.weight]);
+
   const particlePositions = useMemo(() => {
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
@@ -104,6 +138,7 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
     }
     return positions;
   }, [radius, particleCount]);
+
   const particleShader = useMemo(
     () => ({
       vertexShader: `
@@ -156,8 +191,25 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
     [],
   );
 
-  useFrame((state) => {
+  useEffect(() => {
+    if (hovered && knot) {
+      const sbThreads = Object.values(threads).filter(
+        (t) => t.fromKnotId === knot.id || t.toKnotId === knot.id,
+      );
+      if (sbThreads.length > 0) {
+        setActiveThreads(sbThreads.map((t) => t.id));
+      }
+    } else {
+      setActiveThreads([]);
+    }
+  }, [hovered, threads, knot]);
+
+  useFrame((state, delta) => {
     const time = state.clock.getElapsedTime();
+
+    if (knotMatRef.current) {
+      knotMatRef.current.uniforms.uTime.value = time;
+    }
 
     if (knotRef.current) {
       knotRef.current.position.x = Math.sin(time * 0.6) * 0.08;
@@ -168,21 +220,12 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
       knotRef.current.rotation.y = time * 0.01;
     }
 
-    if (glowRef.current) {
-      glowRef.current.position.copy(knotRef.current.position);
-      const breathe = 1.6 + Math.sin(time) * 0.02;
-      glowRef.current.scale.setScalar(breathe);
-    }
-
-    if (shaderRef.current) {
-      shaderRef.current.uniforms.p.value = 5 + Math.sin(time * 2) * 1.2;
-    }
-
     if (pointsRef.current) {
       pointsRef.current.position.copy(knotRef.current.position);
       pointsRef.current.rotation.y = time * 0.05;
       pointsRef.current.rotation.z = time * 0.02;
     }
+    
     if (matRef.current) {
       const targetStrength = isHovered.current ? 1.0 : 0.0;
       matRef.current.uniforms.uHoverStrength.value = THREE.MathUtils.lerp(
@@ -193,6 +236,17 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
 
       matRef.current.uniforms.uMouse.value.lerp(mouseLocal.current, 0.15);
     }
+
+    const targetScale = hovered ? 1.5 : 1.0;
+    const lambda = 12;
+    const currentScale = glowRef.current.scale.x;
+    const newScale = THREE.MathUtils.damp(
+      currentScale,
+      targetScale,
+      lambda,
+      delta,
+    );
+    glowRef.current.scale.setScalar(newScale);
   });
 
   if (!snapshot || snapshot.weight === 0) return null;
@@ -200,23 +254,29 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
   return (
     <group>
       <mesh
+        onClick={(e) => console.log(e.object)}
         onPointerOver={(e) => {
-          e.stopPropagation();
-          setHovered(true)
+          // e.stopPropagation();
+          setHovered(true);
         }}
         onPointerOut={(e) => {
-          e.stopPropagation();
-          setHovered(false)
+          // e.stopPropagation();
+          setHovered(false);
         }}
         userData={{ knotId }}
         ref={knotRef}
       >
-        <sphereGeometry args={[radius, 64, 64]} />
-        <meshStandardMaterial color={color} roughness={0.9} metalness={0} />
+        <icosahedronGeometry args={[radius, 8]} />
+        <shaderMaterial
+          uniforms={knotShader.uniforms}
+          vertexShader={knotShader.vertexShader}
+          fragmentShader={knotShader.fragmentShader}
+          ref={knotMatRef}
+          needsUpdate
+        />
       </mesh>
-
       <mesh ref={glowRef}>
-        <sphereGeometry args={[radius, 32, 32]} />
+        <sphereGeometry args={[radius + 1, 32, 32]} />
         <shaderMaterial
           ref={shaderRef}
           vertexShader={glowShader.vertexShader}
@@ -264,13 +324,12 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
           anchorY="middle"
           material-transparent={true}
           material-opacity={hovered ? 1 : 0.6}
-          // depthTest={true}
         >
           {knot.label}
         </Text>
       </Billboard>
 
-      <mesh
+      {/* <mesh
         visible={false}
         onPointerMove={(e) => {
           e.stopPropagation();
@@ -282,7 +341,7 @@ export const Knot: FC<{ knotId: string; activeChapterId: string }> = ({
         }}
       >
         <sphereGeometry args={[radius * 1.8, 16, 16]} />
-      </mesh>
+      </mesh> */}
     </group>
   );
 };

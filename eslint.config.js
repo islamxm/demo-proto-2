@@ -21,6 +21,7 @@ export default defineConfig([
     },
     rules: {
       "react-hooks/purity": "off",
+      "typescript-eslint/no-explicit-any": "warn"
     },
   },
 ]);
