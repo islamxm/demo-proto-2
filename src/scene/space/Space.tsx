@@ -26,7 +26,7 @@ export const Space = () => {
         {/* <directionalLight position={[5, 5, 5]} /> */}
         <GlobalDust />
         <Camera>
-          {/* <Graph onReady={() => setIsGraphReady(true)} /> */}
+          <Graph onReady={() => setIsGraphReady(true)} />
         </Camera>
       </Canvas>
     </div>

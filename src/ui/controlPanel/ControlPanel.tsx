@@ -8,7 +8,7 @@ import { Camera, Eye, EyeOff, Fullscreen, Search, ZoomIn, ZoomOut } from "lucide
 
 export const ControlPanel = () => {
   return (
-    <div className="p-[16px] flex flex-col gap-[10px]  rounded-3xl bg-mist-400/9 overflow-y-auto w-auto">
+    <div className="p-[16px] flex flex-col gap-[10px] rounded-3xl bg-mist-400/9 overflow-y-auto w-auto">
       <Tooltip>
         <TooltipTrigger>
           <Button variant={"default"} size={"icon"}>
