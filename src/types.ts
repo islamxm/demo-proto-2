@@ -37,6 +37,24 @@ export const THREAD_RELATIONS = [
     ] as const,
   },
   {
+    from: "character",
+    to: "symbol",
+    relations: [
+      { type: "associated_with", symmetric: false },
+      { type: "possesses", symmetric: false },
+    ] as const,
+  },
+  {
+    from: "symbol",
+    to: "theme",
+    relations: [{ type: "represents", symmetric: false }] as const,
+  },
+  {
+    from: "symbol",
+    to: "place",
+    relations: [{ type: "located_at", symmetric: false }] as const,
+  },
+  {
     from: "theme",
     to: "theme",
     relations: [
@@ -49,88 +67,69 @@ export const THREAD_RELATIONS = [
     to: "theme",
     relations: [{ type: "manifests", symmetric: false }] as const,
   },
+  {
+    from: "event",
+    to: "place",
+    relations: [{ type: "occurs_at", symmetric: false }] as const,
+  },
+  {
+    from: "event",
+    to: "event",
+    relations: [
+      { type: "triggers", symmetric: false },
+      { type: "precedes", symmetric: false },
+    ] as const,
+  },
+  {
+    from: "place",
+    to: "place",
+    relations: [
+      { type: "contains", symmetric: false },
+      { type: "adjacent_to", symmetric: true },
+    ] as const,
+  },
 ] as const;
 
-export type Book = {
+export type KnotType = "character" | "theme" | "place" | "event" | "symbol";
+export type ThreadType =
+  (typeof THREAD_RELATIONS)[number]["relations"][number]["type"];
+
+//book-meta.json
+export type BookMeta = {
   id: string;
   title: string;
-  wordsCount: number;
-  authors: Array<string>;
   genres: Array<string>;
-  chapters: Array<Chapter>;
+  authors: Array<string>;
+  chapters: Array<{
+    id: string;
+    index: number;
+    title: string;
+  }>;
+};
+
+//chapter-[id].json
+export type Chapter = {
+  id: string;
+  index: number;
+  summary: string;
   knots: Array<Knot>;
   threads: Array<Thread>;
 };
 
-export type Chapter = {
-  id: string;
-  title: string;
-  summary: string;
-};
-
-export type KnotType = "character" | "theme" | "place" | "event" | "symbol";
-
-export type ThreadType =
-  (typeof THREAD_RELATIONS)[number]["relations"][number]["type"];
-
-export type TimelineMap<Data> = Record<string, Data>;
-
-export type KnotSnapshot = {
-  weight: number;
-  mentions: number;
-  summary: string;
-};
-
-export type ThreadSnapshot = {
-  type: ThreadType;
-  weight: number;
-  summary: string;
-};
-
 export type Knot = {
   id: string;
-  bookId: string;
-  chapters: Array<string>;
-  peakChapter: string;
-  label: string;
   type: KnotType;
-  timeline: TimelineMap<KnotSnapshot>;
+  label: string;
+  weight: number;
+  summary: string;
+  mentions: number;
 };
 
 export type Thread = {
   id: string;
+  type: ThreadType;
+  label: string;
+  weight: number;
   fromKnotId: string;
   toKnotId: string;
-  timeline: TimelineMap<ThreadSnapshot>;
 };
-
-export type KnotsMap = Record<string, Knot>;
-export type ThreadMap = Record<string, Thread>;
-
-export type Store = {
-  book: Omit<Book, "chapters" | "knots" | "threads">;
-  chapters: Array<Chapter>;
-  knots: KnotsMap;
-  threads: ThreadMap;
-  selection: {
-    activeKnotId: string | null;
-    activeThreads: Array<string>;
-    activeChapterId: string;
-  };
-};
-
-export const KNOT_COLORS: Record<KnotType, string> = {
-  character: "#F3C1B4",
-  theme: "#D4C4E7",
-  place: "#C1D7C4",
-  event: "#EAD1A8",
-  symbol: "#B8DCE7",
-};
-
-// export const SCENE_BG = "#302d2d";
-// export const SCENE_BG = "#6a5b5b";
-// export const SCENE_BG = "#242129";
-// export const SCENE_BG = "#bcafa6";
-export const SCENE_BG = "#1C2229";
-export const THREAD_COLOR = "#62615c";
-export const THREAD_ACTIVE_COLOR = "#E2DFD2";

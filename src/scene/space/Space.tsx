@@ -1,5 +1,5 @@
 import { Canvas } from "@react-three/fiber";
-import { SCENE_BG } from "../../types";
+import { SCENE_BG } from "../../colors";
 import { Camera } from "../camera/Camera";
 import { GlobalDust } from "../globalDust/GlobalDust";
 import { Graph } from "../graph/Graph";
@@ -11,8 +11,8 @@ export const Space = () => {
   return (
     <div
       style={{
-        width: "100vw",
-        height: "100vh",
+        width: "100%",
+        height: "100%",
         background: SCENE_BG,
       }}
     >
@@ -26,7 +26,7 @@ export const Space = () => {
         {/* <directionalLight position={[5, 5, 5]} /> */}
         <GlobalDust />
         <Camera>
-          <Graph onReady={() => setIsGraphReady(true)} />
+          {/* <Graph onReady={() => setIsGraphReady(true)} /> */}
         </Camera>
       </Canvas>
     </div>

@@ -79,6 +79,7 @@ export function GlobalDust({ count = 5000 }) {
 
   useFrame((state) => {
     if (materialRef.current) {
+      // @ts-ignore
       materialRef.current.uniforms.uTime.value = state.clock.getElapsedTime();
     }
   });

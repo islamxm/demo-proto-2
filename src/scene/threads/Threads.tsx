@@ -1,8 +1,8 @@
 import { useMemo, type FC } from "react";
 import { Segments, Segment, Line } from "@react-three/drei";
-import { THREAD_ACTIVE_COLOR, THREAD_COLOR } from "../../types";
+import { THREAD_ACTIVE_COLOR, THREAD_COLOR } from "../../colors";
 import * as THREE from "three";
-import { useStore } from "../../store";
+import { useStore } from "../../store/store";
 
 type ThreadItem = {
   id: string;
@@ -10,7 +10,7 @@ type ThreadItem = {
 };
 
 export const Threads: FC<{ threadsData: ThreadItem[] }> = ({ threadsData }) => {
-  const activeThreads = useStore((s) => s.selection.activeThreads);
+  const activeThreads = useStore((s) => s.current.selectedThreadIds);
   const color = useMemo(() => {
     return new THREE.Color(THREAD_COLOR);
   }, []);

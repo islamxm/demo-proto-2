@@ -1,0 +1,153 @@
+{
+  "id": "ch_3",
+  "index": 3,
+  "summary": "Джонатан возвращается на Землю, чтобы обучать других чаек-изгоев. Он находит своего первого ученика Флетчера Линда и передает ему знания. Осознав, что высшая форма совершенства — это любовь и прощение, Джонатан покидает учеников, оставив Флетчера новым наставником.",
+  "knots": [
+    {
+      "id": "char_jonathan",
+      "type": "character",
+      "label": "Джонатан Ливингстон",
+      "weight": 1.0,
+      "summary": "Мастер и учитель, вернувшийся на Землю из сострадания к тем, кто ищет свободу.",
+      "mentions": 45
+    },
+    {
+      "id": "char_fletcher",
+      "type": "character",
+      "label": "Флетчер Линд",
+      "weight": 0.85,
+      "summary": "Первый и самый талантливый ученик Джонатана, который становится его преемником.",
+      "mentions": 28
+    },
+    {
+      "id": "char_outcasts",
+      "type": "character",
+      "label": "Ученики-изгои",
+      "weight": 0.65,
+      "summary": "Группа молодых чаек, изгнанных из Стаи за стремление учиться полёту.",
+      "mentions": 16
+    },
+    {
+      "id": "theme_love",
+      "type": "theme",
+      "label": "Любовь и прощение",
+      "weight": 0.95,
+      "summary": "Высшая ступень совершенства — учить и любить тех, кто тебя изгнал.",
+      "mentions": 14
+    },
+    {
+      "id": "theme_teaching",
+      "type": "theme",
+      "label": "Преемственность и ученичество",
+      "weight": 0.9,
+      "summary": "Передача знаний и воспитание нового поколения свободных чаек.",
+      "mentions": 20
+    },
+    {
+      "id": "place_earth_cliffs",
+      "type": "place",
+      "label": "Далёкие Скалы на Земле",
+      "weight": 0.7,
+      "summary": "Место тренировок и образования новой школы полёта под руководством Джонатана.",
+      "mentions": 9
+    },
+    {
+      "id": "event_return_to_earth",
+      "type": "event",
+      "label": "Возвращение к Стае",
+      "weight": 0.8,
+      "summary": "Принятие решения покинуть небесный мир ради помощи другим изгнанникам.",
+      "mentions": 7
+    },
+    {
+      "id": "event_fletcher_breakthrough",
+      "type": "event",
+      "label": "Преодоление и передача роли",
+      "weight": 0.9,
+      "summary": "Флетчер проходит сквозь скалу, осознает бессмертие духа и занимает место Джонатана.",
+      "mentions": 11
+    }
+  ],
+  "threads": [
+    {
+      "id": "th_jonathan_fletcher",
+      "type": "mentor",
+      "label": "Обучение и передача опыта",
+      "weight": 0.95,
+      "fromKnotId": "char_jonathan",
+      "toKnotId": "char_fletcher"
+    },
+    {
+      "id": "th_fletcher_outcasts",
+      "type": "mentor",
+      "label": "Руководство новой группой",
+      "weight": 0.8,
+      "fromKnotId": "char_fletcher",
+      "toKnotId": "char_outcasts"
+    },
+    {
+      "id": "th_jonathan_love",
+      "type": "embodies",
+      "label": "Воплощение сострадания",
+      "weight": 1.0,
+      "fromKnotId": "char_jonathan",
+      "toKnotId": "theme_love"
+    },
+    {
+      "id": "th_fletcher_teaching",
+      "type": "seeks",
+      "label": "Стремление стать мастером",
+      "weight": 0.85,
+      "fromKnotId": "char_fletcher",
+      "toKnotId": "theme_teaching"
+    },
+    {
+      "id": "th_teaching_love",
+      "type": "amplifies",
+      "label": "Служение через обучение",
+      "weight": 0.9,
+      "fromKnotId": "theme_teaching",
+      "toKnotId": "theme_love"
+    },
+    {
+      "id": "th_jonathan_cliffs",
+      "type": "present_at",
+      "label": "Возвращение на скалы",
+      "weight": 0.7,
+      "fromKnotId": "char_jonathan",
+      "toKnotId": "place_earth_cliffs"
+    },
+    {
+      "id": "th_fletcher_cliffs",
+      "type": "present_at",
+      "label": "Тренировки на скалах",
+      "weight": 0.7,
+      "fromKnotId": "char_fletcher",
+      "toKnotId": "place_earth_cliffs"
+    },
+    {
+      "id": "th_jonathan_return",
+      "type": "causes",
+      "label": "Инициация возвращения",
+      "weight": 0.8,
+      "fromKnotId": "char_jonathan",
+      "toKnotId": "event_return_to_earth"
+    },
+    {
+      "id": "th_fletcher_breakthrough",
+      "type": "affected_by",
+      "label": "Прозрение и озарение",
+      "weight": 0.9,
+      "fromKnotId": "char_fletcher",
+      "toKnotId": "event_fletcher_breakthrough"
+    },
+    {
+      "id": "th_breakthrough_love",
+      "type": "manifests",
+      "label": "Проявление духовной природы",
+      "weight": 0.9,
+      "fromKnotId": "event_fletcher_breakthrough",
+      "toKnotId": "theme_love"
+    }
+  ]
+}

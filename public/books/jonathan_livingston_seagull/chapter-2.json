@@ -1,0 +1,153 @@
+{
+  "id": "ch_2",
+  "index": 2,
+  "summary": "Джонатан переносится в высший мир, где сталкивается с другими чайками, стремящимися к совершенству. Под руководством мудрого Салливана и Старейшины Чианга он учится мгновенному перемещению с помощью мысли и осознанию своей истинной, безграничной природы.",
+  "knots": [
+    {
+      "id": "char_jonathan",
+      "type": "character",
+      "label": "Джонатан Ливингстон",
+      "weight": 1.0,
+      "summary": "Ученик в новом мире, постигающий природу мысли и мгновенное перемещение.",
+      "mentions": 42
+    },
+    {
+      "id": "char_sullivan",
+      "type": "character",
+      "label": "Салливан",
+      "weight": 0.8,
+      "summary": "Инструктор и наставник Джонатана в высшем мире, обучающий его тонкостям полёта.",
+      "mentions": 18
+    },
+    {
+      "id": "char_chiang",
+      "type": "character",
+      "label": "Чианг",
+      "weight": 0.85,
+      "summary": "Мудрый Старейшина, открывший Джонатану секрет мгновенного перемещения в пространстве и времени.",
+      "mentions": 15
+    },
+    {
+      "id": "place_heaven",
+      "type": "place",
+      "label": "Высший мир",
+      "weight": 0.75,
+      "summary": "Обитель чаек-мыслителей, где высшим ценностям являются обучение и совершенствование.",
+      "mentions": 10
+    },
+    {
+      "id": "theme_transcendence",
+      "type": "theme",
+      "label": "Безграничность сознания",
+      "weight": 0.95,
+      "summary": "Идея о том, что тело — это лишь форма мысли, и реальные границы отсутствуют.",
+      "mentions": 16
+    },
+    {
+      "id": "theme_mentorship",
+      "type": "theme",
+      "label": "Передача мудрости",
+      "weight": 0.85,
+      "summary": "Процесс обучения и передачи знаний от мастеров к новым ученикам.",
+      "mentions": 12
+    },
+    {
+      "id": "event_ascension",
+      "type": "event",
+      "label": "Переход в новый мир",
+      "weight": 0.7,
+      "summary": "Встреча с двумя сияющими чайками и телепортация на новый уровень бытия.",
+      "mentions": 6
+    },
+    {
+      "id": "event_teleportation_lesson",
+      "type": "event",
+      "label": "Обучение мгновенному полёту",
+      "weight": 0.9,
+      "summary": "Практика осознания себя безграничной сущностью для мгновенного перемещения.",
+      "mentions": 14
+    }
+  ],
+  "threads": [
+    {
+      "id": "th_sullivan_jonathan",
+      "type": "mentor",
+      "label": "Обучение базовой технике",
+      "weight": 0.85,
+      "fromKnotId": "char_sullivan",
+      "toKnotId": "char_jonathan"
+    },
+    {
+      "id": "th_chiang_jonathan",
+      "type": "mentor",
+      "label": "Передача высшего знания",
+      "weight": 0.95,
+      "fromKnotId": "char_chiang",
+      "toKnotId": "char_jonathan"
+    },
+    {
+      "id": "th_jonathan_transcendence",
+      "type": "seeks",
+      "label": "Постижение абсолютной свободы",
+      "weight": 1.0,
+      "fromKnotId": "char_jonathan",
+      "toKnotId": "theme_transcendence"
+    },
+    {
+      "id": "th_chiang_transcendence",
+      "type": "embodies",
+      "label": "Воплощение совершенства",
+      "weight": 0.9,
+      "fromKnotId": "char_chiang",
+      "toKnotId": "theme_transcendence"
+    },
+    {
+      "id": "th_sullivan_mentorship",
+      "type": "embodies",
+      "label": "Практика наставничества",
+      "weight": 0.8,
+      "fromKnotId": "char_sullivan",
+      "toKnotId": "theme_mentorship"
+    },
+    {
+      "id": "th_jonathan_heaven",
+      "type": "present_at",
+      "label": "Пребывание в небесной обители",
+      "weight": 0.75,
+      "fromKnotId": "char_jonathan",
+      "toKnotId": "place_heaven"
+    },
+    {
+      "id": "th_sullivan_heaven",
+      "type": "present_at",
+      "label": "Жизнь в высшем мире",
+      "weight": 0.7,
+      "fromKnotId": "char_sullivan",
+      "toKnotId": "place_heaven"
+    },
+    {
+      "id": "th_jonathan_ascension",
+      "type": "affected_by",
+      "label": "Трансформация реальности",
+      "weight": 0.7,
+      "fromKnotId": "char_jonathan",
+      "toKnotId": "event_ascension"
+    },
+    {
+      "id": "th_chiang_teleportation",
+      "type": "causes",
+      "label": "Демонстрация мгновенного полёта",
+      "weight": 0.9,
+      "fromKnotId": "char_chiang",
+      "toKnotId": "event_teleportation_lesson"
+    },
+    {
+      "id": "th_teleportation_transcendence",
+      "type": "manifests",
+      "label": "Практическое проявление духа",
+      "weight": 0.95,
+      "fromKnotId": "event_teleportation_lesson",
+      "toKnotId": "theme_transcendence"
+    }
+  ]
+}
