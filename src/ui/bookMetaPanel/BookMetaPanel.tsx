@@ -1,6 +1,6 @@
 export const BookMetaPanel = () => {
   return (
-    <div className="p-[16px] flex flex-col gap-[10px]  rounded-3xl bg-mist-400/9 w-[460px]">
+    <div className="p-[16px] flex flex-col gap-[10px]  rounded-3xl bg-mist-400/9 w-[460px] backdrop-blur-md pointer-events-auto">
       <div className="font-heading text-2xl text-mist-300 white font-light">
         Чайка по имени Джонатан Ливингстон
       </div>

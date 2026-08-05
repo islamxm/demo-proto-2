@@ -4,11 +4,19 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Camera, Eye, EyeOff, Fullscreen, Search, ZoomIn, ZoomOut } from "lucide-react";
+import {
+  Camera,
+  Eye,
+  EyeOff,
+  Fullscreen,
+  Search,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 
 export const ControlPanel = () => {
   return (
-    <div className="p-[16px] flex flex-col gap-[10px] rounded-3xl bg-mist-400/9 overflow-y-auto w-auto">
+    <div className="p-[16px] flex flex-col gap-[10px] rounded-3xl bg-mist-400/9 overflow-y-auto w-auto backdrop-blur-md pointer-events-auto">
       <Tooltip>
         <TooltipTrigger>
           <Button variant={"default"} size={"icon"}>
